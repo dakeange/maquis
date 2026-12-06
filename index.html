@@ -8,9 +8,6 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="MaquisPro CI" />
-<link rel="manifest" href="./manifest.json" />
-<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
-<link rel="apple-touch-icon" href="./icon-192.png" />
 <title>MaquisPro CI — Gestion & Caisse Maquis</title>
 <style>
   :root {
@@ -28,9 +25,6 @@
     --danger: #dc2626;
     --danger-light: #fee2e2;
     --info: #0284c7;
-    --info-light: #e0f2fe;
-    --purple: #7c3aed;
-    --purple-light: #ede9fe;
     --radius: 14px;
     --radius-sm: 10px;
     --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
@@ -48,7 +42,7 @@
     background: var(--bg);
     color: var(--text);
     line-height: 1.45;
-    padding-bottom: 84px;
+    padding-bottom: 48px;
   }
 
   button, input, select {
@@ -64,14 +58,8 @@
     transition: transform 0.08s ease, opacity 0.15s ease, background 0.15s ease;
   }
 
-  button:active {
-    transform: scale(0.98);
-  }
-
-  button:disabled {
-    opacity: 0.45;
-    cursor: not-allowed;
-  }
+  button:active { transform: scale(0.98); }
+  button:disabled { opacity: 0.45; cursor: not-allowed; }
 
   input, select {
     border: 1px solid var(--border);
@@ -89,7 +77,6 @@
 
   .hidden { display: none !important; }
 
-  /* Header */
   .topbar {
     position: sticky;
     top: 0;
@@ -102,13 +89,10 @@
     justify-content: space-between;
     gap: 10px;
     box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    flex-wrap: wrap;
   }
 
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
+  .brand { display: flex; align-items: center; gap: 10px; }
 
   .brand-logo {
     width: 38px;
@@ -124,22 +108,10 @@
     flex-shrink: 0;
   }
 
-  .brand-title {
-    font-weight: 800;
-    font-size: 16px;
-    letter-spacing: 0.2px;
-  }
+  .brand-title { font-weight: 800; font-size: 16px; }
+  .brand-sub { font-size: 11px; color: #94a3b8; }
 
-  .brand-sub {
-    font-size: 11px;
-    color: #94a3b8;
-  }
-
-  .topbar-actions {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
+  .topbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
   .pill-btn {
     padding: 7px 11px;
@@ -152,49 +124,37 @@
     gap: 5px;
   }
 
-  .pill-btn.install {
-    background: #f59e0b;
-    color: #0f172a;
-    font-weight: 700;
-  }
+  .pill-btn.install { background: #f59e0b; color: #0f172a; font-weight: 700; }
+  .pill-btn.logout { background: rgba(239, 68, 68, 0.22); color: #fca5a5; }
 
-  .pill-btn.logout {
-    background: rgba(239, 68, 68, 0.22);
-    color: #fca5a5;
-  }
+  .container { max-width: 1180px; margin: 0 auto; padding: 16px; }
 
-  /* Container */
-  .container {
-    max-width: 1180px;
-    margin: 0 auto;
-    padding: 16px;
-  }
-
-  /* Login Screen */
   .login-wrap {
-    max-width: 520px;
-    margin: 18px auto;
+    max-width: 680px;
+    margin: 14px auto 18px;
     background: var(--surface);
     border-radius: 18px;
-    padding: 22px;
+    padding: 20px;
     box-shadow: var(--shadow-lg);
     border: 1px solid var(--border);
   }
 
-  .login-hero {
-    text-align: center;
-    margin-bottom: 18px;
-  }
+  .login-hero { text-align: center; margin-bottom: 16px; }
+  .login-hero h1 { margin: 8px 0 4px; font-size: 22px; }
+  .login-hero p { margin: 0; color: var(--muted); font-size: 13px; }
 
-  .login-hero h1 {
-    margin: 8px 0 4px;
-    font-size: 22px;
-  }
-
-  .login-hero p {
-    margin: 0;
+  .sync-status {
+    margin-top: 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
     color: var(--muted);
-    font-size: 13px;
   }
 
   .user-grid {
@@ -216,14 +176,8 @@
     gap: 5px;
   }
 
-  .user-card.selected {
-    border-color: var(--primary);
-    background: var(--primary-light);
-  }
-
-  .user-card.disabled-user {
-    opacity: 0.45;
-  }
+  .user-card.selected { border-color: var(--primary); background: var(--primary-light); }
+  .user-card.disabled-user { opacity: 0.45; }
 
   .avatar {
     width: 44px;
@@ -248,25 +202,9 @@
   .role-caissiere { background: #d1fae5; color: #065f46; }
   .role-serveuse { background: #e0f2fe; color: #075985; }
 
-  .pin-display {
-    display: flex;
-    justify-content: center;
-    gap: 10px;
-    margin: 14px 0;
-  }
-
-  .pin-dot {
-    width: 16px;
-    height: 16px;
-    border-radius: 50%;
-    border: 2px solid var(--border);
-    background: #fff;
-  }
-
-  .pin-dot.filled {
-    background: var(--primary);
-    border-color: var(--primary);
-  }
+  .pin-display { display: flex; justify-content: center; gap: 10px; margin: 14px 0; }
+  .pin-dot { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--border); background: #fff; }
+  .pin-dot.filled { background: var(--primary); border-color: var(--primary); }
 
   .keypad {
     display: grid;
@@ -276,93 +214,25 @@
     margin: 0 auto 12px;
   }
 
-  .key-btn {
-    height: 52px;
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    font-size: 19px;
-    font-weight: 700;
-    color: var(--text);
-  }
+  .key-btn { height: 52px; background: var(--surface-2); border: 1px solid var(--border); font-size: 19px; font-weight: 700; color: var(--text); }
+  .key-btn.clear { font-size: 13px; background: var(--danger-light); color: var(--danger); }
+  .key-btn.ok { font-size: 14px; background: var(--primary); color: #fff; }
 
-  .key-btn.clear {
-    font-size: 13px;
-    background: var(--danger-light);
-    color: var(--danger);
-  }
-
-  .key-btn.ok {
-    font-size: 14px;
-    background: var(--primary);
-    color: #fff;
-  }
-
-  /* Desktop Tabs + Mobile Bottom Nav */
-  .desktop-tabs {
-    display: none;
+  .quick-bar {
+    display: flex;
     gap: 8px;
     margin-bottom: 16px;
     flex-wrap: wrap;
+    position: sticky;
+    top: 62px;
+    z-index: 20;
+    background: var(--bg);
+    padding: 8px 0;
   }
 
-  .tab-btn {
-    padding: 10px 16px;
-    background: var(--surface);
-    color: var(--text);
-    border: 1px solid var(--border);
-    font-size: 14px;
-  }
+  .tab-btn { padding: 9px 14px; background: var(--surface); color: var(--text); border: 1px solid var(--border); font-size: 13px; }
+  .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
-  .tab-btn.active {
-    background: var(--primary);
-    color: #fff;
-    border-color: var(--primary);
-  }
-
-  .bottom-nav {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    z-index: 30;
-    background: var(--surface);
-    border-top: 1px solid var(--border);
-    display: flex;
-    justify-content: space-around;
-    padding: 6px 4px env(safe-area-inset-bottom);
-    box-shadow: 0 -2px 10px rgba(0,0,0,0.06);
-  }
-
-  .bnav-btn {
-    flex: 1;
-    background: transparent;
-    color: var(--muted);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 2px;
-    padding: 6px 2px;
-    font-size: 11px;
-    border-radius: 8px;
-  }
-
-  .bnav-btn span.ico {
-    font-size: 18px;
-    line-height: 1;
-  }
-
-  .bnav-btn.active {
-    color: var(--primary-dark);
-    background: var(--primary-light);
-  }
-
-  @media (min-width: 768px) {
-    body { padding-bottom: 24px; }
-    .desktop-tabs { display: flex; }
-    .bottom-nav { display: none; }
-  }
-
-  /* Cards & Grids */
   .card {
     background: var(--surface);
     border: 1px solid var(--border);
@@ -380,55 +250,18 @@
     align-items: center;
     justify-content: space-between;
     gap: 8px;
+    flex-wrap: wrap;
   }
 
-  .kpi-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
-    gap: 12px;
-    margin-bottom: 14px;
-  }
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 12px; margin-bottom: 14px; }
+  .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; box-shadow: var(--shadow); }
+  .kpi-label { font-size: 12px; color: var(--muted); font-weight: 600; }
+  .kpi-val { font-size: 20px; font-weight: 800; margin-top: 4px; }
 
-  .kpi {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 14px;
-    box-shadow: var(--shadow);
-  }
+  .pos-layout { display: grid; grid-template-columns: 1fr; gap: 14px; }
+  @media (min-width: 900px) { .pos-layout { grid-template-columns: 1.35fr 1fr; align-items: start; } }
 
-  .kpi-label {
-    font-size: 12px;
-    color: var(--muted);
-    font-weight: 600;
-  }
-
-  .kpi-val {
-    font-size: 20px;
-    font-weight: 800;
-    margin-top: 4px;
-  }
-
-  .pos-layout {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 14px;
-  }
-
-  @media (min-width: 900px) {
-    .pos-layout {
-      grid-template-columns: 1.35fr 1fr;
-      align-items: start;
-    }
-  }
-
-  .table-pills {
-    display: flex;
-    gap: 8px;
-    overflow-x: auto;
-    padding-bottom: 6px;
-    margin-bottom: 12px;
-  }
+  .table-pills, .cat-bar { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px; }
 
   .tbl-chip {
     padding: 9px 14px;
@@ -443,263 +276,53 @@
     gap: 6px;
   }
 
-  .tbl-chip.active {
-    background: #0f172a;
-    color: #fff;
-    border-color: #0f172a;
-  }
+  .tbl-chip.active { background: #0f172a; color: #fff; border-color: #0f172a; }
+  .tbl-chip.has-order::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #10b981; }
 
-  .tbl-chip.has-order::after {
-    content: "";
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: #10b981;
-  }
+  .cat-btn { padding: 7px 13px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); font-size: 13px; white-space: nowrap; }
+  .cat-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
-  .cat-bar {
-    display: flex;
-    gap: 8px;
-    overflow-x: auto;
-    padding-bottom: 6px;
-    margin-bottom: 12px;
-  }
+  .prod-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 10px; }
+  .prod-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 11px; text-align: left; display: flex; flex-direction: column; justify-content: space-between; gap: 6px; }
+  .prod-card:hover:not(:disabled) { border-color: var(--primary); background: #fffbeb; }
+  .prod-name { font-weight: 700; font-size: 14px; }
+  .prod-price { font-weight: 800; color: var(--primary-dark); font-size: 14px; }
+  .prod-stock { font-size: 11px; color: var(--muted); }
+  .prod-stock.low { color: var(--danger); font-weight: 700; }
 
-  .cat-btn {
-    padding: 7px 13px;
-    border-radius: 999px;
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    font-size: 13px;
-    white-space: nowrap;
-  }
+  .order-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 0; border-bottom: 1px solid var(--border); }
+  .qty-box { display: inline-flex; align-items: center; gap: 6px; }
+  .qty-btn { width: 28px; height: 28px; padding: 0; background: var(--surface-2); border: 1px solid var(--border); font-size: 15px; }
 
-  .cat-btn.active {
-    background: var(--primary);
-    color: #fff;
-    border-color: var(--primary);
-  }
+  .btn-primary { background: var(--primary); color: #fff; padding: 11px 16px; }
+  .btn-success { background: var(--success); color: #fff; padding: 11px 16px; }
+  .btn-danger { background: var(--danger); color: #fff; padding: 10px 14px; }
+  .btn-secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); padding: 10px 14px; }
 
-  .prod-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
-    gap: 10px;
-  }
+  .pay-methods { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin: 10px 0; }
+  .pay-btn { padding: 10px; border: 2px solid var(--border); background: var(--surface-2); color: var(--text); font-size: 13px; }
+  .pay-btn.active { border-color: var(--success); background: var(--success-light); color: #065f46; }
 
-  .prod-card {
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    padding: 11px;
-    text-align: left;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 6px;
-  }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--border); }
+  th { background: var(--surface-2); color: var(--muted); font-size: 12px; }
+  .table-wrap { overflow-x: auto; }
 
-  .prod-card:hover:not(:disabled) {
-    border-color: var(--primary);
-    background: #fffbeb;
-  }
+  .perm-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px; margin: 10px 0 14px; }
+  .perm-check { display: flex; align-items: center; gap: 8px; background: var(--surface-2); padding: 8px 10px; border-radius: var(--radius-sm); border: 1px solid var(--border); font-size: 13px; }
+  .perm-check input { width: auto; margin: 0; }
 
-  .prod-name {
-    font-weight: 700;
-    font-size: 14px;
-  }
+  .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 60; background: #0f172a; color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 600; box-shadow: var(--shadow-lg); }
 
-  .prod-price {
-    font-weight: 800;
-    color: var(--primary-dark);
-    font-size: 14px;
-  }
+  .modal-backdrop { position: fixed; inset: 0; z-index: 50; background: rgba(15, 23, 42, 0.55); display: flex; align-items: center; justify-content: center; padding: 16px; }
+  .modal-box { background: var(--surface); border-radius: 16px; max-width: 500px; width: 100%; max-height: 88vh; overflow-y: auto; padding: 20px; box-shadow: var(--shadow-lg); }
 
-  .prod-stock {
-    font-size: 11px;
-    color: var(--muted);
-  }
-
-  .prod-stock.low {
-    color: var(--danger);
-    font-weight: 700;
-  }
-
-  .order-item {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    padding: 9px 0;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .qty-box {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-  }
-
-  .qty-btn {
-    width: 28px;
-    height: 28px;
-    padding: 0;
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    font-size: 15px;
-  }
-
-  .btn-primary {
-    background: var(--primary);
-    color: #fff;
-    padding: 11px 16px;
-  }
-
-  .btn-success {
-    background: var(--success);
-    color: #fff;
-    padding: 11px 16px;
-  }
-
-  .btn-danger {
-    background: var(--danger);
-    color: #fff;
-    padding: 10px 14px;
-  }
-
-  .btn-secondary {
-    background: var(--surface-2);
-    color: var(--text);
-    border: 1px solid var(--border);
-    padding: 10px 14px;
-  }
-
-  .pay-methods {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-    gap: 8px;
-    margin: 10px 0;
-  }
-
-  .pay-btn {
-    padding: 10px;
-    border: 2px solid var(--border);
-    background: var(--surface-2);
-    color: var(--text);
-    font-size: 13px;
-  }
-
-  .pay-btn.active {
-    border-color: var(--success);
-    background: var(--success-light);
-    color: #065f46;
-  }
-
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 13px;
-  }
-
-  th, td {
-    text-align: left;
-    padding: 9px 8px;
-    border-bottom: 1px solid var(--border);
-  }
-
-  th {
-    background: var(--surface-2);
-    color: var(--muted);
-    font-size: 12px;
-  }
-
-  .table-wrap {
-    overflow-x: auto;
-  }
-
-  .perm-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-    gap: 8px;
-    margin: 10px 0 14px;
-  }
-
-  .perm-check {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    background: var(--surface-2);
-    padding: 8px 10px;
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--border);
-    font-size: 13px;
-  }
-
-  .perm-check input {
-    width: auto;
-    margin: 0;
-  }
-
-  /* Toast & Modal */
-  .toast {
-    position: fixed;
-    bottom: 76px;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 60;
-    background: #0f172a;
-    color: #fff;
-    padding: 10px 18px;
-    border-radius: 999px;
-    font-size: 13px;
-    font-weight: 600;
-    box-shadow: var(--shadow-lg);
-  }
-
-  @media (min-width: 768px) {
-    .toast { bottom: 24px; }
-  }
-
-  .modal-backdrop {
-    position: fixed;
-    inset: 0;
-    z-index: 50;
-    background: rgba(15, 23, 42, 0.55);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 16px;
-  }
-
-  .modal-box {
-    background: var(--surface);
-    border-radius: 16px;
-    max-width: 500px;
-    width: 100%;
-    max-height: 88vh;
-    overflow-y: auto;
-    padding: 20px;
-    box-shadow: var(--shadow-lg);
-  }
-
-  .ticket {
-    background: #fffbeb;
-    border: 1px dashed #d97706;
-    border-radius: 10px;
-    padding: 14px;
-    font-family: "Courier New", Courier, monospace;
-    font-size: 12.5px;
-    white-space: pre-wrap;
-  }
+  .ticket { background: #fffbeb; border: 1px dashed #d97706; border-radius: 10px; padding: 14px; font-family: "Courier New", Courier, monospace; font-size: 12.5px; white-space: pre-wrap; }
 
   @media print {
     body * { visibility: hidden; }
     #printArea, #printArea * { visibility: visible; }
-    #printArea {
-      position: fixed;
-      inset: 0;
-      background: #fff;
-      padding: 12px;
-    }
+    #printArea { position: fixed; inset: 0; background: #fff; padding: 12px; }
   }
 </style>
 </head>
@@ -714,24 +337,26 @@
     </div>
   </div>
   <div class="topbar-actions">
+    <button class="pill-btn" onclick="scrollToSection('loginScreen')">🔐 Profil / PIN</button>
     <button class="pill-btn install" id="btnInstallGuide" onclick="openInstallModal()">📲 Installer</button>
     <button class="pill-btn logout hidden" id="btnLogout" onclick="logout()">Déconnexion</button>
   </div>
 </header>
 
-<!-- LOGIN SCREEN -->
+<!-- LOGIN & PIN SECTION (VISIBLE DIRECTEMENT) -->
 <section id="loginScreen" class="container">
   <div class="login-wrap">
     <div class="login-hero">
       <div class="brand-logo" style="margin:0 auto;width:54px;height:54px;font-size:26px;">🍻</div>
       <h1>Connexion au Maquis</h1>
-      <p>Sélectionnez votre profil créé par la Gérante et entrez votre PIN à 4 chiffres.</p>
+      <p>Sélectionnez un profil et entrez le PIN à 4 chiffres (toutes les sections sont aussi accessibles ci-dessous).</p>
+      <div class="sync-status" id="syncBadge">☁️ Connexion Firebase en cours...</div>
     </div>
 
     <div class="user-grid" id="loginUserList"></div>
 
-    <div id="pinSection" class="hidden">
-      <div style="text-align:center;font-size:14px;font-weight:700;" id="selectedUserLabel"></div>
+    <div id="pinSection">
+      <div style="text-align:center;font-size:14px;font-weight:700;" id="selectedUserLabel">Awa Kouassi (Gérante) — Entrez votre PIN</div>
       <div class="pin-display" id="pinDots"></div>
       <div class="keypad">
         <button class="key-btn" onclick="pressPin('1')">1</button>
@@ -750,17 +375,24 @@
       <div id="loginError" style="text-align:center;color:var(--danger);font-size:13px;font-weight:600;min-height:20px;"></div>
     </div>
 
-    <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);text-align:center;">
+    <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);text-align:center;">
       Comptes démo : <strong>Awa (Gérante)</strong> PIN <code>1234</code> • <strong>Binta (Caissière)</strong> PIN <code>2222</code> • <strong>Grace (Serveuse)</strong> PIN <code>1111</code>
     </div>
   </div>
 </section>
 
-<!-- MAIN APP -->
-<main id="mainApp" class="container hidden">
-  <div class="desktop-tabs" id="desktopTabs"></div>
+<!-- TOUTES LES SECTIONS DE GESTION VISIBLES SUR LA PAGE -->
+<main id="mainApp" class="container">
+  <div class="quick-bar" id="quickNav">
+    <button class="tab-btn active" onclick="scrollToSection('tab-pos')">🪑 Tables & Caisse</button>
+    <button class="tab-btn" onclick="scrollToSection('tab-sales')">🧾 Ventes</button>
+    <button class="tab-btn" onclick="scrollToSection('tab-stock')">📦 Stocks</button>
+    <button class="tab-btn" onclick="scrollToSection('tab-reports')">📊 Bilan & Audit</button>
+    <button class="tab-btn" onclick="scrollToSection('tab-users')">🔐 Accès Équipe</button>
+    <button class="tab-btn" onclick="scrollToSection('tab-settings')">⚙️ Paramètres</button>
+  </div>
 
-  <!-- TAB 1: TABLES & COMMANDES -->
+  <!-- 1: TABLES & COMMANDES -->
   <section id="tab-pos" class="app-tab">
     <div class="pos-layout">
       <div>
@@ -770,7 +402,6 @@
             <span style="font-size:12px;color:var(--muted);font-weight:500;">Point vert = commande en cours</span>
           </div>
           <div class="table-pills" id="tablePills"></div>
-
           <div class="cat-bar" id="categoryBar"></div>
           <div class="prod-grid" id="productGrid"></div>
         </div>
@@ -800,8 +431,7 @@
             <button class="btn-danger" id="btnCancelOrder" onclick="cancelCurrentOrder()">Annuler</button>
           </div>
 
-          <!-- Encaissement (Caissière / Gérante avec droit) -->
-          <div id="checkoutPanel" class="hidden" style="margin-top:16px;padding-top:14px;border-top:2px dashed var(--border);">
+          <div id="checkoutPanel" style="margin-top:16px;padding-top:14px;border-top:2px dashed var(--border);">
             <div style="font-weight:800;font-size:15px;margin-bottom:6px;">💳 Encaissement</div>
             <div class="pay-methods" id="payMethodsBox">
               <button type="button" class="pay-btn active" data-method="Espèces" onclick="selectPayMethod('Espèces')">💵 Espèces</button>
@@ -833,8 +463,8 @@
     </div>
   </section>
 
-  <!-- TAB 2: VENTES & TICKETS -->
-  <section id="tab-sales" class="app-tab hidden">
+  <!-- 2: VENTES & TICKETS -->
+  <section id="tab-sales" class="app-tab">
     <div class="card">
       <div class="card-title">
         <span>🧾 Ventes Encaissées du Jour</span>
@@ -859,8 +489,8 @@
     </div>
   </section>
 
-  <!-- TAB 3: STOCKS & CATALOGUE -->
-  <section id="tab-stock" class="app-tab hidden">
+  <!-- 3: STOCKS & CATALOGUE -->
+  <section id="tab-stock" class="app-tab">
     <div class="card">
       <div class="card-title"><span>➕ Ajouter / Mettre à jour un article</span></div>
       <form onsubmit="saveProduct(event)" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;">
@@ -897,8 +527,8 @@
     </div>
   </section>
 
-  <!-- TAB 4: BILAN & AUDIT (GÉRANTE) -->
-  <section id="tab-reports" class="app-tab hidden">
+  <!-- 4: BILAN & AUDIT -->
+  <section id="tab-reports" class="app-tab">
     <div class="kpi-grid" id="reportKpis"></div>
     <div class="card">
       <div class="card-title"><span>💳 Répartition par Mode de Paiement</span></div>
@@ -922,8 +552,8 @@
     </div>
   </section>
 
-  <!-- TAB 5: ACCÈS & ÉQUIPE (GÉRANTE) -->
-  <section id="tab-users" class="app-tab hidden">
+  <!-- 5: ACCÈS & ÉQUIPE -->
+  <section id="tab-users" class="app-tab">
     <div class="card">
       <div class="card-title">
         <span id="userFormTitle">👤 Créer un nouvel accès employé</span>
@@ -960,12 +590,12 @@
         <div style="font-weight:700;font-size:13px;margin-top:12px;">Autorisations accordées par la Gérante :</div>
         <div class="perm-grid">
           <label class="perm-check"><input type="checkbox" id="perm_take_order" checked /> Prise de commande</label>
-          <label class="perm-check"><input type="checkbox" id="perm_checkout" /> Encaisser & Tickets</label>
-          <label class="perm-check"><input type="checkbox" id="perm_discount" /> Appliquer remises</label>
-          <label class="perm-check"><input type="checkbox" id="perm_cancel_order" /> Annuler commande</label>
-          <label class="perm-check"><input type="checkbox" id="perm_stock" /> Gérer stocks & prix</label>
-          <label class="perm-check"><input type="checkbox" id="perm_reports" /> Bilan & Audit</label>
-          <label class="perm-check"><input type="checkbox" id="perm_users" /> Gérer accès équipe</label>
+          <label class="perm-check"><input type="checkbox" id="perm_checkout" checked /> Encaisser & Tickets</label>
+          <label class="perm-check"><input type="checkbox" id="perm_discount" checked /> Appliquer remises</label>
+          <label class="perm-check"><input type="checkbox" id="perm_cancel_order" checked /> Annuler commande</label>
+          <label class="perm-check"><input type="checkbox" id="perm_stock" checked /> Gérer stocks & prix</label>
+          <label class="perm-check"><input type="checkbox" id="perm_reports" checked /> Bilan & Audit</label>
+          <label class="perm-check"><input type="checkbox" id="perm_users" checked /> Gérer accès équipe</label>
         </div>
 
         <button type="submit" class="btn-primary">💾 Enregistrer l'accès</button>
@@ -992,8 +622,8 @@
     </div>
   </section>
 
-  <!-- TAB 6: PARAMÈTRES & SAUVEGARDE -->
-  <section id="tab-settings" class="app-tab hidden">
+  <!-- 6: PARAMÈTRES & SAUVEGARDE -->
+  <section id="tab-settings" class="app-tab">
     <div class="card">
       <div class="card-title"><span>🏪 Identité du Maquis & Tables</span></div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;">
@@ -1030,8 +660,6 @@
   </section>
 </main>
 
-<nav class="bottom-nav hidden" id="bottomNav"></nav>
-
 <!-- MODAL -->
 <div class="modal-backdrop hidden" id="modalBackdrop" onclick="closeModalOnBackdrop(event)">
   <div class="modal-box" id="modalContent"></div>
@@ -1045,6 +673,7 @@
 
 <script>
 const STORAGE_KEY = "maquispro_ci_v1";
+const CLOUD_ROOT_PATH = "maquispro_ci_state";
 
 const DEFAULT_STATE = {
   settings: {
@@ -1060,15 +689,7 @@ const DEFAULT_STATE = {
       pin: "1234",
       active: true,
       color: "#d97706",
-      perms: {
-        take_order: true,
-        checkout: true,
-        discount: true,
-        cancel_order: true,
-        stock: true,
-        reports: true,
-        users: true
-      }
+      perms: { take_order: true, checkout: true, discount: true, cancel_order: true, stock: true, reports: true, users: true }
     },
     {
       id: "u-caissiere-1",
@@ -1077,15 +698,7 @@ const DEFAULT_STATE = {
       pin: "2222",
       active: true,
       color: "#059669",
-      perms: {
-        take_order: true,
-        checkout: true,
-        discount: false,
-        cancel_order: false,
-        stock: false,
-        reports: false,
-        users: false
-      }
+      perms: { take_order: true, checkout: true, discount: false, cancel_order: false, stock: false, reports: false, users: false }
     },
     {
       id: "u-serveuse-1",
@@ -1094,15 +707,7 @@ const DEFAULT_STATE = {
       pin: "1111",
       active: true,
       color: "#0284c7",
-      perms: {
-        take_order: true,
-        checkout: false,
-        discount: false,
-        cancel_order: false,
-        stock: false,
-        reports: false,
-        users: false
-      }
+      perms: { take_order: true, checkout: false, discount: false, cancel_order: false, stock: false, reports: false, users: false }
     },
     {
       id: "u-serveuse-2",
@@ -1111,15 +716,7 @@ const DEFAULT_STATE = {
       pin: "3333",
       active: true,
       color: "#7c3aed",
-      perms: {
-        take_order: true,
-        checkout: false,
-        discount: false,
-        cancel_order: false,
-        stock: false,
-        reports: false,
-        users: false
-      }
+      perms: { take_order: true, checkout: false, discount: false, cancel_order: false, stock: false, reports: false, users: false }
     }
   ],
   products: [
@@ -1141,14 +738,27 @@ const DEFAULT_STATE = {
   auditLogs: []
 };
 
+function normalizeState(rawObj) {
+  const base = JSON.parse(JSON.stringify(DEFAULT_STATE));
+  if (!rawObj || typeof rawObj !== "object") return base;
+  const merged = Object.assign(base, rawObj);
+  merged.settings = Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE.settings)), rawObj.settings || {});
+  merged.users = Array.isArray(rawObj.users) && rawObj.users.length ? rawObj.users : JSON.parse(JSON.stringify(DEFAULT_STATE.users));
+  merged.products = Array.isArray(rawObj.products) && rawObj.products.length ? rawObj.products : JSON.parse(JSON.stringify(DEFAULT_STATE.products));
+  merged.openOrders = rawObj.openOrders && typeof rawObj.openOrders === "object" ? rawObj.openOrders : {};
+  merged.sales = Array.isArray(rawObj.sales) ? rawObj.sales : [];
+  merged.auditLogs = Array.isArray(rawObj.auditLogs) ? rawObj.auditLogs : [];
+  return merged;
+}
+
 let state = loadState();
-let currentUser = null;
-let loginCandidate = null;
+let currentUser = state.users[0] || null;
+let loginCandidate = state.users[0] || null;
 let pinInput = "";
-let activeTab = "pos";
 let selectedTable = 1;
 let selectedCategory = "Tout";
 let selectedPayMethod = "Espèces";
+let suppressNextCloudEcho = false;
 
 function loadState() {
   try {
@@ -1156,18 +766,49 @@ function loadState() {
     if (!raw) {
       const copy = JSON.parse(JSON.stringify(DEFAULT_STATE));
       addAuditInternal(copy, "Système", "system", "Initialisation des données du maquis");
-      saveState(copy);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(copy));
       return copy;
     }
-    return Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), JSON.parse(raw));
+    return normalizeState(JSON.parse(raw));
   } catch (e) {
     return JSON.parse(JSON.stringify(DEFAULT_STATE));
   }
 }
 
-function saveState(customState) {
-  const target = customState || state;
+function saveState(customState, options = {}) {
+  const target = normalizeState(customState || state);
+  state = target;
   localStorage.setItem(STORAGE_KEY, JSON.stringify(target));
+  if (!options.skipCloud && window.MaquisRTDB && typeof window.MaquisRTDB.pushState === "function") {
+    suppressNextCloudEcho = true;
+    window.MaquisRTDB.pushState(target).catch(() => {
+      suppressNextCloudEcho = false;
+    });
+  }
+}
+
+function setSyncBadge(text, color) {
+  const el = document.getElementById("syncBadge");
+  if (!el) return;
+  el.textContent = text;
+  if (color) el.style.color = color;
+}
+
+function applyRemoteState(remoteData) {
+  if (suppressNextCloudEcho) {
+    suppressNextCloudEcho = false;
+    return;
+  }
+  if (!remoteData || typeof remoteData !== "object") return;
+  state = normalizeState(remoteData);
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  if (currentUser) {
+    currentUser = state.users.find(u => u.id === currentUser.id) || state.users[0];
+  }
+  if (loginCandidate) {
+    loginCandidate = state.users.find(u => u.id === loginCandidate.id) || state.users[0];
+  }
+  renderAllSections();
 }
 
 function addAuditInternal(targetState, userName, role, action) {
@@ -1179,9 +820,7 @@ function addAuditInternal(targetState, userName, role, action) {
     role,
     action
   });
-  if (targetState.auditLogs.length > 200) {
-    targetState.auditLogs.length = 200;
-  }
+  if (targetState.auditLogs.length > 200) targetState.auditLogs.length = 200;
 }
 
 function logAction(action) {
@@ -1215,20 +854,18 @@ function roleBadgeClass(role) {
   return "role-serveuse";
 }
 
-function hasPerm(permKey) {
-  if (!currentUser) return false;
-  if (currentUser.role === "gerante") return true;
-  return Boolean(currentUser.perms && currentUser.perms[permKey]);
+function scrollToSection(id) {
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
-// LOGIN FLOW
 function renderLoginScreen() {
+  if (!loginCandidate && state.users.length) loginCandidate = state.users[0];
   document.getElementById("headerTitle").textContent = state.settings.maquisName;
-  document.getElementById("headerSub").textContent = state.settings.location;
-  document.getElementById("btnLogout").classList.add("hidden");
-  document.getElementById("mainApp").classList.add("hidden");
-  document.getElementById("bottomNav").classList.add("hidden");
-  document.getElementById("loginScreen").classList.remove("hidden");
+  document.getElementById("headerSub").textContent = currentUser
+    ? `${currentUser.name} • ${roleLabel(currentUser.role)}`
+    : state.settings.location;
+  document.getElementById("btnLogout").classList.toggle("hidden", !currentUser);
 
   const list = document.getElementById("loginUserList");
   list.innerHTML = state.users.map(u => {
@@ -1244,32 +881,27 @@ function renderLoginScreen() {
     `;
   }).join("");
 
+  if (loginCandidate) {
+    document.getElementById("selectedUserLabel").textContent = `${loginCandidate.name} (${roleLabel(loginCandidate.role)}) — Entrez votre PIN`;
+  }
   renderPinDots();
 }
 
 function selectLoginUser(userId) {
   const user = state.users.find(u => u.id === userId);
   if (!user) return;
-  if (!user.active) {
-    showToast("Ce compte a été suspendu par la Gérante.");
-    return;
-  }
   loginCandidate = user;
   pinInput = "";
-  document.getElementById("loginError").textContent = "";
-  document.getElementById("pinSection").classList.remove("hidden");
-  document.getElementById("selectedUserLabel").textContent = `${user.name} (${roleLabel(user.role)}) — Entrez votre PIN`;
+  document.getElementById("loginError").textContent = user.active ? "" : "Ce compte est marqué comme suspendu.";
   renderLoginScreen();
 }
 
 function pressPin(digit) {
-  if (!loginCandidate) return;
+  if (!loginCandidate) loginCandidate = state.users[0];
   if (pinInput.length < 4) {
     pinInput += digit;
     renderPinDots();
-    if (pinInput.length === 4) {
-      submitPin();
-    }
+    if (pinInput.length === 4) submitPin();
   }
 }
 
@@ -1286,128 +918,51 @@ function renderPinDots() {
 }
 
 function submitPin() {
-  if (!loginCandidate) return;
+  if (!loginCandidate) loginCandidate = state.users[0];
   if (pinInput === loginCandidate.pin) {
     currentUser = loginCandidate;
     pinInput = "";
-    loginCandidate = null;
-    logAction("Connexion au poste (" + roleLabel(currentUser.role) + ")");
-    enterMainApp();
+    document.getElementById("loginError").textContent = "";
+    renderPinDots();
+    logAction("Validation PIN (" + currentUser.name + " • " + roleLabel(currentUser.role) + ")");
+    showToast("Connecté en tant que " + currentUser.name);
+    renderAllSections();
   } else {
-    document.getElementById("loginError").textContent = "Code PIN incorrect.";
+    document.getElementById("loginError").textContent = "Code PIN incorrect (essayez par ex. 1234 pour Awa).";
     pinInput = "";
     renderPinDots();
   }
 }
 
 function logout() {
-  if (currentUser) {
-    logAction("Déconnexion");
-  }
+  if (currentUser) logAction("Déconnexion");
   currentUser = null;
-  loginCandidate = null;
   pinInput = "";
   renderLoginScreen();
 }
 
-// NAVIGATION & TABS
-function getAvailableTabs() {
-  const tabs = [
-    { id: "pos", label: "Tables & Caisse", icon: "🪑", show: hasPerm("take_order") || hasPerm("checkout") },
-    { id: "sales", label: "Ventes", icon: "🧾", show: hasPerm("checkout") || hasPerm("reports") },
-    { id: "stock", label: "Stocks", icon: "📦", show: hasPerm("stock") },
-    { id: "reports", label: "Bilan & Audit", icon: "📊", show: hasPerm("reports") },
-    { id: "users", label: "Accès Équipe", icon: "🔐", show: hasPerm("users") },
-    { id: "settings", label: "Paramètres", icon: "⚙️", show: currentUser && currentUser.role === "gerante" }
-  ];
-  return tabs.filter(t => t.show);
-}
-
-function enterMainApp() {
-  document.getElementById("loginScreen").classList.add("hidden");
-  document.getElementById("mainApp").classList.remove("hidden");
-  document.getElementById("bottomNav").classList.remove("hidden");
-  document.getElementById("btnLogout").classList.remove("hidden");
-  document.getElementById("headerTitle").textContent = state.settings.maquisName;
-  document.getElementById("headerSub").textContent = `${currentUser.name} • ${roleLabel(currentUser.role)}`;
-
-  const tabs = getAvailableTabs();
-  if (!tabs.some(t => t.id === activeTab)) {
-    activeTab = tabs[0] ? tabs[0].id : "pos";
-  }
-
-  document.getElementById("desktopTabs").innerHTML = tabs.map(t => `
-    <button class="tab-btn ${t.id === activeTab ? "active" : ""}" onclick="switchTab('${t.id}')">${t.icon} ${t.label}</button>
-  `).join("");
-
-  document.getElementById("bottomNav").innerHTML = tabs.slice(0, 5).map(t => `
-    <button class="bnav-btn ${t.id === activeTab ? "active" : ""}" onclick="switchTab('${t.id}')">
-      <span class="ico">${t.icon}</span>
-      <span>${t.label.split(" ")[0]}</span>
-    </button>
-  `).join("");
-
-  switchTab(activeTab);
-}
-
-function switchTab(tabId) {
-  activeTab = tabId;
-  document.querySelectorAll(".app-tab").forEach(el => el.classList.add("hidden"));
-  const target = document.getElementById("tab-" + tabId);
-  if (target) target.classList.remove("hidden");
-
-  document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.textContent.includes(getTabName(tabId))));
-  document.querySelectorAll(".bnav-btn").forEach((b, idx) => {
-    const tabs = getAvailableTabs().slice(0, 5);
-    b.classList.toggle("active", tabs[idx] && tabs[idx].id === tabId);
-  });
-
-  if (tabId === "pos") renderPOS();
-  if (tabId === "sales") renderSalesTab();
-  if (tabId === "stock") renderStockTab();
-  if (tabId === "reports") renderReportsTab();
-  if (tabId === "users") renderUsersTab();
-  if (tabId === "settings") renderSettingsTab();
-}
-
-function getTabName(id) {
-  const found = getAvailableTabs().find(t => t.id === id);
-  return found ? found.label : "";
-}
-
-// POS / TABLES / COMMANDES / ENCAISSEMENT
 function renderPOS() {
   const count = Number(state.settings.tableCount) || 10;
-  if (selectedTable > count) selectedTable = 1;
+  if (selectedTable !== "Comptoir" && selectedTable > count) selectedTable = 1;
 
   const pills = [];
   for (let i = 1; i <= count; i++) {
-    const hasOrd = Boolean(state.openOrders[i] && state.openOrders[i].items.length > 0);
-    pills.push(`
-      <button class="tbl-chip ${selectedTable === i ? "active" : ""} ${hasOrd ? "has-order" : ""}" onclick="selectTable(${i})">
-        Table ${i}
-      </button>
-    `);
+    const hasOrd = Boolean(state.openOrders[i] && state.openOrders[i].items && state.openOrders[i].items.length > 0);
+    pills.push(`<button class="tbl-chip ${selectedTable === i ? "active" : ""} ${hasOrd ? "has-order" : ""}" onclick="selectTable(${i})">Table ${i}</button>`);
   }
-  pills.push(`
-    <button class="tbl-chip ${selectedTable === "Comptoir" ? "active" : ""} ${state.openOrders["Comptoir"] && state.openOrders["Comptoir"].items.length ? "has-order" : ""}" onclick="selectTable('Comptoir')">
-      🍹 Comptoir
-    </button>
-  `);
+  const hasCounterOrd = Boolean(state.openOrders["Comptoir"] && state.openOrders["Comptoir"].items && state.openOrders["Comptoir"].items.length > 0);
+  pills.push(`<button class="tbl-chip ${selectedTable === "Comptoir" ? "active" : ""} ${hasCounterOrd ? "has-order" : ""}" onclick="selectTable('Comptoir')">🍹 Comptoir</button>`);
   document.getElementById("tablePills").innerHTML = pills.join("");
 
   const cats = ["Tout", "Boissons", "Grillades", "Accompagnements", "Divers"];
-  document.getElementById("categoryBar").innerHTML = cats.map(c => `
-    <button class="cat-btn ${selectedCategory === c ? "active" : ""}" onclick="selectCategory('${c}')">${c}</button>
-  `).join("");
+  document.getElementById("categoryBar").innerHTML = cats.map(c => `<button class="cat-btn ${selectedCategory === c ? "active" : ""}" onclick="selectCategory('${c}')">${c}</button>`).join("");
 
   const filtered = state.products.filter(p => selectedCategory === "Tout" || p.category === selectedCategory);
-  const canTake = hasPerm("take_order");
   document.getElementById("productGrid").innerHTML = filtered.map(p => {
     const out = p.stock <= 0;
     const low = p.stock > 0 && p.stock <= 8;
     return `
-      <button type="button" class="prod-card" ${out || !canTake ? "disabled" : ""} onclick="addItemToOrder('${p.id}')">
+      <button type="button" class="prod-card" ${out ? "disabled" : ""} onclick="addItemToOrder('${p.id}')">
         <div class="prod-name">${p.name}</div>
         <div class="prod-price">${formatFCFA(p.price)}</div>
         <div class="prod-stock ${low || out ? "low" : ""}">${out ? "Rupture de stock" : "Stock : " + p.stock}</div>
@@ -1444,10 +999,6 @@ function ensureOrder(tbl) {
 }
 
 function addItemToOrder(prodId) {
-  if (!hasPerm("take_order")) {
-    showToast("Vous n'avez pas l'autorisation de prendre une commande.");
-    return;
-  }
   const prod = state.products.find(p => p.id === prodId);
   if (!prod || prod.stock <= 0) return;
 
@@ -1460,20 +1011,12 @@ function addItemToOrder(prodId) {
     return;
   }
 
-  if (existing) {
-    existing.qty += 1;
-  } else {
-    ord.items.push({
-      productId: prod.id,
-      name: prod.name,
-      price: prod.price,
-      qty: 1
-    });
-  }
-  if (!ord.serverName && currentUser) ord.serverName = currentUser.name;
+  if (existing) existing.qty += 1;
+  else ord.items.push({ productId: prod.id, name: prod.name, price: prod.price, qty: 1 });
+
   saveState();
   renderCurrentTableOrder();
-  renderTablePillsOnly();
+  renderPOS();
 }
 
 function changeItemQty(prodId, delta) {
@@ -1491,28 +1034,12 @@ function changeItemQty(prodId, delta) {
     return;
   }
 
-  if (nextQty <= 0) {
-    ord.items.splice(idx, 1);
-  } else {
-    item.qty = nextQty;
-  }
+  if (nextQty <= 0) ord.items.splice(idx, 1);
+  else item.qty = nextQty;
 
-  if (ord.items.length === 0) {
-    delete state.openOrders[selectedTable];
-  }
+  if (ord.items.length === 0) delete state.openOrders[selectedTable];
   saveState();
   renderPOS();
-}
-
-function renderTablePillsOnly() {
-  const count = Number(state.settings.tableCount) || 10;
-  document.querySelectorAll(".tbl-chip").forEach(chip => {
-    const txt = chip.textContent.trim();
-    const isComptoir = txt.includes("Comptoir");
-    const num = isComptoir ? "Comptoir" : Number(txt.replace("Table ", ""));
-    const hasOrd = Boolean(state.openOrders[num] && state.openOrders[num].items.length > 0);
-    chip.classList.toggle("has-order", hasOrd);
-  });
 }
 
 function renderCurrentTableOrder() {
@@ -1524,7 +1051,7 @@ function renderCurrentTableOrder() {
   const badgeEl = document.getElementById("currentOrderBadge");
   const noteEl = document.getElementById("orderNoteInput");
 
-  if (!ord || ord.items.length === 0) {
+  if (!ord || !ord.items || ord.items.length === 0) {
     badgeEl.textContent = "Libre";
     badgeEl.className = "role-badge role-serveuse";
     listEl.innerHTML = `<div style="color:var(--muted);font-size:13px;padding:14px 0;">Aucune consommation sur cette table. Cliquez sur un article à gauche.</div>`;
@@ -1532,7 +1059,7 @@ function renderCurrentTableOrder() {
     document.getElementById("orderTotalDisplay").textContent = formatFCFA(0);
     document.getElementById("btnSendOrder").disabled = true;
     document.getElementById("btnCancelOrder").disabled = true;
-    document.getElementById("checkoutPanel").classList.add("hidden");
+    updateCheckoutSummary();
     return;
   }
 
@@ -1560,17 +1087,9 @@ function renderCurrentTableOrder() {
   }).join("");
 
   document.getElementById("orderTotalDisplay").textContent = formatFCFA(total);
-  document.getElementById("btnSendOrder").disabled = !hasPerm("take_order");
-  document.getElementById("btnCancelOrder").disabled = !hasPerm("cancel_order");
-
-  const checkoutPanel = document.getElementById("checkoutPanel");
-  if (hasPerm("checkout")) {
-    checkoutPanel.classList.remove("hidden");
-    document.getElementById("discountInput").disabled = !hasPerm("discount");
-    updateCheckoutSummary();
-  } else {
-    checkoutPanel.classList.add("hidden");
-  }
+  document.getElementById("btnSendOrder").disabled = false;
+  document.getElementById("btnCancelOrder").disabled = false;
+  updateCheckoutSummary();
 }
 
 function saveOrderNote() {
@@ -1582,7 +1101,7 @@ function saveOrderNote() {
 
 function sendOrderToPrep() {
   const ord = state.openOrders[selectedTable];
-  if (!ord || ord.items.length === 0) return;
+  if (!ord || !ord.items || ord.items.length === 0) return;
   ord.status = "envoyee";
   ord.note = document.getElementById("orderNoteInput").value.trim();
   saveState();
@@ -1592,10 +1111,6 @@ function sendOrderToPrep() {
 }
 
 function cancelCurrentOrder() {
-  if (!hasPerm("cancel_order")) {
-    showToast("Action réservée aux comptes autorisés par la Gérante.");
-    return;
-  }
   const ord = state.openOrders[selectedTable];
   if (!ord) return;
   delete state.openOrders[selectedTable];
@@ -1607,22 +1122,20 @@ function cancelCurrentOrder() {
 
 function getOrderGrossTotal() {
   const ord = state.openOrders[selectedTable];
-  if (!ord) return 0;
+  if (!ord || !ord.items) return 0;
   return ord.items.reduce((acc, i) => acc + i.price * i.qty, 0);
 }
 
 function selectPayMethod(method) {
   selectedPayMethod = method;
-  document.querySelectorAll(".pay-btn").forEach(b => {
-    b.classList.toggle("active", b.dataset.method === method);
-  });
+  document.querySelectorAll(".pay-btn").forEach(b => b.classList.toggle("active", b.dataset.method === method));
   document.getElementById("cashReceivedBox").style.display = method === "Espèces" ? "block" : "none";
   updateCheckoutSummary();
 }
 
 function updateCheckoutSummary() {
   const gross = getOrderGrossTotal();
-  const discount = hasPerm("discount") ? Math.max(0, Number(document.getElementById("discountInput").value) || 0) : 0;
+  const discount = Math.max(0, Number(document.getElementById("discountInput").value) || 0);
   const net = Math.max(0, gross - discount);
   document.getElementById("netPayableDisplay").textContent = formatFCFA(net);
 
@@ -1631,9 +1144,7 @@ function updateCheckoutSummary() {
     const received = Number(document.getElementById("cashReceivedInput").value) || 0;
     if (received > 0) {
       const diff = received - net;
-      changeEl.textContent = diff >= 0
-        ? "Monnaie à rendre : " + formatFCFA(diff)
-        : "Manque : " + formatFCFA(Math.abs(diff));
+      changeEl.textContent = diff >= 0 ? "Monnaie à rendre : " + formatFCFA(diff) : "Manque : " + formatFCFA(Math.abs(diff));
       changeEl.style.color = diff >= 0 ? "var(--success)" : "var(--danger)";
     } else {
       changeEl.textContent = "";
@@ -1645,15 +1156,14 @@ function updateCheckoutSummary() {
 }
 
 function processPayment() {
-  if (!hasPerm("checkout")) {
-    showToast("Vous n'avez pas le droit d'encaisser.");
+  const ord = state.openOrders[selectedTable];
+  if (!ord || !ord.items || ord.items.length === 0) {
+    showToast("Ajoutez d'abord au moins un article sur la table.");
     return;
   }
-  const ord = state.openOrders[selectedTable];
-  if (!ord || ord.items.length === 0) return;
 
   const gross = getOrderGrossTotal();
-  const discount = hasPerm("discount") ? Math.min(gross, Math.max(0, Number(document.getElementById("discountInput").value) || 0)) : 0;
+  const discount = Math.min(gross, Math.max(0, Number(document.getElementById("discountInput").value) || 0));
   const net = Math.max(0, gross - discount);
 
   if (selectedPayMethod === "Espèces") {
@@ -1664,12 +1174,9 @@ function processPayment() {
     }
   }
 
-  // Décrémenter les stocks
   ord.items.forEach(item => {
     const p = state.products.find(prod => prod.id === item.productId);
-    if (p) {
-      p.stock = Math.max(0, p.stock - item.qty);
-    }
+    if (p) p.stock = Math.max(0, p.stock - item.qty);
   });
 
   const sale = {
@@ -1678,7 +1185,7 @@ function processPayment() {
     time: new Date().toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }),
     table: selectedTable === "Comptoir" ? "Comptoir" : "Table " + selectedTable,
     serverName: ord.serverName || "Serveuse",
-    cashierName: currentUser.name,
+    cashierName: currentUser ? currentUser.name : "Binta Diallo",
     paymentMethod: selectedPayMethod,
     gross,
     discount,
@@ -1693,7 +1200,7 @@ function processPayment() {
   saveState();
   logAction(`Encaissement ${sale.id} (${formatFCFA(sale.total)} via ${sale.paymentMethod}) sur ${sale.table}`);
   showToast("Encaissement validé !");
-  renderPOS();
+  renderAllSections();
   openTicketModal(sale.id);
 }
 
@@ -1709,7 +1216,7 @@ function buildTicketText(sale) {
     `Serveuse : ${sale.serverName}`,
     `Caissière: ${sale.cashierName}`,
     "----------------------------------",
-    ...sale.items.map(i => `${i.qty}x ${i.name}\n    ${formatFCFA(i.price * i.qty)}`),
+    ...sale.items.map(i => `${i.qty}x ${i.name} — ${formatFCFA(i.price * i.qty)}`),
     "----------------------------------"
   ];
   if (sale.discount > 0) {
@@ -1754,11 +1261,9 @@ function printTicket(saleId) {
 function shareTicketWhatsApp(saleId) {
   const sale = state.sales.find(s => s.id === saleId);
   if (!sale) return;
-  const url = "https://wa.me/?text=" + encodeURIComponent(buildTicketText(sale));
-  window.open(url, "_blank");
+  window.open("https://wa.me/?text=" + encodeURIComponent(buildTicketText(sale)), "_blank");
 }
 
-// SALES TAB
 function renderSalesTab() {
   const tbody = document.getElementById("salesTableBody");
   if (!state.sales.length) {
@@ -1779,15 +1284,9 @@ function renderSalesTab() {
 }
 
 function closeShiftZ() {
-  if (!hasPerm("reports") && currentUser.role !== "caissiere") {
-    showToast("Action non autorisée.");
-    return;
-  }
   const totalDay = state.sales.reduce((acc, s) => acc + s.total, 0);
   const byMethod = {};
-  state.sales.forEach(s => {
-    byMethod[s.paymentMethod] = (byMethod[s.paymentMethod] || 0) + s.total;
-  });
+  state.sales.forEach(s => { byMethod[s.paymentMethod] = (byMethod[s.paymentMethod] || 0) + s.total; });
   const summaryLines = Object.entries(byMethod).map(([m, v]) => `• ${m} : ${formatFCFA(v)}`).join("<br>");
   document.getElementById("modalContent").innerHTML = `
     <div class="card-title">
@@ -1803,7 +1302,6 @@ function closeShiftZ() {
   document.getElementById("modalBackdrop").classList.remove("hidden");
 }
 
-// STOCK TAB
 function renderStockTab() {
   const tbody = document.getElementById("stockTableBody");
   tbody.innerHTML = state.products.map(p => `
@@ -1822,10 +1320,6 @@ function renderStockTab() {
 
 function saveProduct(e) {
   e.preventDefault();
-  if (!hasPerm("stock")) {
-    showToast("Accès stock refusé.");
-    return;
-  }
   const editId = document.getElementById("prodEditId").value;
   const name = document.getElementById("prodName").value.trim();
   const category = document.getElementById("prodCat").value;
@@ -1842,13 +1336,7 @@ function saveProduct(e) {
       logAction(`Modification article "${name}"`);
     }
   } else {
-    state.products.push({
-      id: "p-" + Date.now(),
-      name,
-      category,
-      price,
-      stock
-    });
+    state.products.push({ id: "p-" + Date.now(), name, category, price, stock });
     logAction(`Ajout nouvel article "${name}" (${formatFCFA(price)})`);
   }
 
@@ -1856,6 +1344,7 @@ function saveProduct(e) {
   e.target.reset();
   saveState();
   showToast("Catalogue enregistré.");
+  renderPOS();
   renderStockTab();
 }
 
@@ -1876,10 +1365,10 @@ function restockProduct(id, qty) {
   saveState();
   logAction(`Réapprovisionnement +${qty} sur "${p.name}"`);
   showToast(`+${qty} ajouté au stock de ${p.name}`);
+  renderPOS();
   renderStockTab();
 }
 
-// REPORTS & AUDIT
 function renderReportsTab() {
   const totalCA = state.sales.reduce((s, x) => s + x.total, 0);
   const totalRemises = state.sales.reduce((s, x) => s + (x.discount || 0), 0);
@@ -1909,37 +1398,12 @@ function renderReportsTab() {
   `).join("");
 }
 
-// USERS & ACCESS MANAGEMENT (CREATED BY GERANTE)
 function applyRolePreset() {
   const role = document.getElementById("empRole").value;
   const presets = {
-    serveuse: {
-      take_order: true,
-      checkout: false,
-      discount: false,
-      cancel_order: false,
-      stock: false,
-      reports: false,
-      users: false
-    },
-    caissiere: {
-      take_order: true,
-      checkout: true,
-      discount: false,
-      cancel_order: false,
-      stock: false,
-      reports: false,
-      users: false
-    },
-    gerante: {
-      take_order: true,
-      checkout: true,
-      discount: true,
-      cancel_order: true,
-      stock: true,
-      reports: true,
-      users: true
-    }
+    serveuse: { take_order: true, checkout: false, discount: false, cancel_order: false, stock: false, reports: false, users: false },
+    caissiere: { take_order: true, checkout: true, discount: false, cancel_order: false, stock: false, reports: false, users: false },
+    gerante: { take_order: true, checkout: true, discount: true, cancel_order: true, stock: true, reports: true, users: true }
   };
   const p = presets[role] || presets.serveuse;
   Object.keys(p).forEach(k => {
@@ -1960,11 +1424,6 @@ function resetUserForm() {
 
 function saveEmployeeAccess(e) {
   e.preventDefault();
-  if (!hasPerm("users")) {
-    showToast("Seule la Gérante peut créer ou modifier les accès.");
-    return;
-  }
-
   const editId = document.getElementById("empEditId").value;
   const name = document.getElementById("empName").value.trim();
   const role = document.getElementById("empRole").value;
@@ -2003,27 +1462,17 @@ function saveEmployeeAccess(e) {
       u.active = active;
       u.perms = perms;
       u.color = colorMap[role] || u.color;
-      if (currentUser && currentUser.id === u.id) {
-        currentUser = u;
-      }
       logAction(`Modification accès de ${name} (${roleLabel(role)})`);
     }
   } else {
-    state.users.push({
-      id: "u-" + Date.now(),
-      name,
-      role,
-      pin,
-      active,
-      color: colorMap[role] || "#475569",
-      perms
-    });
+    state.users.push({ id: "u-" + Date.now(), name, role, pin, active, color: colorMap[role] || "#475569", perms });
     logAction(`Création accès ${roleLabel(role)} pour ${name}`);
   }
 
   saveState();
   resetUserForm();
   showToast("Accès employé enregistré !");
+  renderLoginScreen();
   renderUsersTab();
 }
 
@@ -2045,20 +1494,17 @@ function editEmployeeAccess(id) {
 function toggleEmployeeActive(id) {
   const u = state.users.find(x => x.id === id);
   if (!u) return;
-  if (currentUser && u.id === currentUser.id) {
-    showToast("Vous ne pouvez pas suspendre votre propre compte actif.");
-    return;
-  }
   u.active = !u.active;
   saveState();
   logAction(`${u.active ? "Réactivation" : "Suspension"} du compte ${u.name}`);
+  renderLoginScreen();
   renderUsersTab();
 }
 
 function renderUsersTab() {
   const tbody = document.getElementById("usersTableBody");
   tbody.innerHTML = state.users.map(u => {
-    const activePerms = Object.entries(u.perms || {}).filter(([, v]) => v).map(([k]) => k).length;
+    const activePerms = Object.entries(u.perms || {}).filter(([, v]) => v).length;
     return `
       <tr>
         <td><strong>${u.name}</strong></td>
@@ -2075,7 +1521,6 @@ function renderUsersTab() {
   }).join("");
 }
 
-// SETTINGS & BACKUP
 function renderSettingsTab() {
   document.getElementById("cfgMaquisName").value = state.settings.maquisName;
   document.getElementById("cfgLocation").value = state.settings.location;
@@ -2088,9 +1533,8 @@ function saveSettings() {
   state.settings.tableCount = Math.max(2, Math.min(50, Number(document.getElementById("cfgTableCount").value) || 10));
   saveState();
   logAction("Mise à jour des paramètres du maquis");
-  document.getElementById("headerTitle").textContent = state.settings.maquisName;
-  document.getElementById("headerSub").textContent = `${currentUser.name} • ${roleLabel(currentUser.role)}`;
   showToast("Paramètres enregistrés !");
+  renderAllSections();
 }
 
 function exportBackupJSON() {
@@ -2116,10 +1560,10 @@ function importBackupJSON(event) {
         showToast("Fichier de sauvegarde invalide.");
         return;
       }
-      state = Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), parsed);
-      saveState();
+      state = normalizeState(parsed);
+      saveState(state);
       showToast("Sauvegarde restaurée !");
-      logout();
+      renderAllSections();
     } catch (err) {
       showToast("Erreur lors de la lecture du fichier JSON.");
     }
@@ -2127,7 +1571,6 @@ function importBackupJSON(event) {
   reader.readAsText(file);
 }
 
-// MODAL & ANDROID INSTALL GUIDE
 function openInstallModal() {
   document.getElementById("modalContent").innerHTML = `
     <div class="card-title">
@@ -2138,13 +1581,12 @@ function openInstallModal() {
       Pour utiliser l'application comme une app native sur votre téléphone ou tablette Android :
     </p>
     <ol style="font-size:13.5px;padding-left:18px;line-height:1.6;">
-      <li>Ouvrez le fichier <strong>index.html</strong> dans <strong>Google Chrome</strong> sur Android.</li>
+      <li>Ouvrez le lien de votre site dans <strong>Google Chrome</strong> sur Android.</li>
       <li>Appuyez sur les <strong>trois points verticaux (⋮)</strong> en haut à droite de Chrome.</li>
       <li>Choisissez <strong>« Ajouter à l'écran d'accueil »</strong> ou <strong>« Installer l'application »</strong>.</li>
       <li>Validez : l'icône <strong>MaquisPro CI</strong> apparaît sur votre écran d'accueil.</li>
     </ol>
-    ${deferredInstallPrompt ? '<button class="btn-success" style="width:100%;margin-top:8px;margin-bottom:8px;" onclick="triggerNativeInstall()">📲 Installer maintenant en 1 clic</button>' : ''}
-    <button class="btn-primary" style="width:100%;margin-top:4px;" onclick="closeModal()">Compris</button>
+    <button class="btn-primary" style="width:100%;margin-top:8px;" onclick="closeModal()">Compris</button>
   `;
   document.getElementById("modalBackdrop").classList.remove("hidden");
 }
@@ -2157,42 +1599,72 @@ function closeModalOnBackdrop(e) {
   if (e.target.id === "modalBackdrop") closeModal();
 }
 
+function renderAllSections() {
+  renderLoginScreen();
+  renderPOS();
+  renderSalesTab();
+  renderStockTab();
+  renderReportsTab();
+  renderUsersTab();
+  renderSettingsTab();
+}
 
-// PWA INSTALLATION & SERVICE WORKER
-let deferredInstallPrompt = null;
+renderAllSections();
+</script>
 
-window.addEventListener("beforeinstallprompt", (e) => {
-  e.preventDefault();
-  deferredInstallPrompt = e;
-  const btn = document.getElementById("btnInstallGuide");
-  if (btn) btn.textContent = "📲 Installer l'app";
-});
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+  import {
+    getDatabase, ref, get, set, onValue
+  } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
 
-window.addEventListener("appinstalled", () => {
-  deferredInstallPrompt = null;
-  showToast("Application MaquisPro CI installée sur l'écran d'accueil !");
-});
+  const firebaseConfig = {
+    apiKey: "AIzaSyBNxZ7PhFN0Sy-UXhXPHAdUrAD2rhw0E4Q",
+    authDomain: "maquispro-ci.firebaseapp.com",
+    databaseURL: "https://maquispro-ci-default-rtdb.europe-west1.firebasedatabase.app",
+    projectId: "maquispro-ci",
+    storageBucket: "maquispro-ci.firebasestorage.app",
+    messagingSenderId: "870753258841",
+    appId: "1:870753258841:web:3522b442b9750e75ec9048",
+    measurementId: "G-F3M7QEBQQN"
+  };
 
-function triggerNativeInstall() {
-  if (deferredInstallPrompt) {
-    deferredInstallPrompt.prompt();
-    deferredInstallPrompt.userChoice.then(() => {
-      deferredInstallPrompt = null;
-      closeModal();
-    });
-  } else {
-    showToast("Utilisez le menu ⋮ de Chrome > Installer l'application.");
+  const app = initializeApp(firebaseConfig);
+  const db = getDatabase(app);
+  const cloudRef = ref(db, CLOUD_ROOT_PATH);
+
+  async function pushState(nextState) {
+    await set(cloudRef, JSON.parse(JSON.stringify(nextState)));
   }
-}
 
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js").catch(() => {});
-  });
-}
+  window.MaquisRTDB = { db, pushState };
 
-// INIT
-renderLoginScreen();
+  async function startCloudSync() {
+    try {
+      const snap = await get(cloudRef);
+      if (!snap.exists()) {
+        await pushState(state);
+      } else {
+        applyRemoteState(snap.val());
+      }
+      setSyncBadge("☁️ Synchronisé en temps réel (Firebase)", "#059669");
+
+      onValue(cloudRef, (snapshot) => {
+        if (snapshot.exists()) {
+          applyRemoteState(snapshot.val());
+          setSyncBadge("☁️ Synchronisé en temps réel (Firebase)", "#059669");
+        }
+      }, (err) => {
+        setSyncBadge("⚠️ Mode local (vérifiez Règles Firebase)", "#d97706");
+        console.warn("Erreur lecture Realtime DB :", err);
+      });
+    } catch (err) {
+      setSyncBadge("⚠️ Mode local (vérifiez Règles Firebase)", "#d97706");
+      console.warn("Erreur initialisation Realtime DB :", err);
+    }
+  }
+
+  startCloudSync();
 </script>
 </body>
 </html>
